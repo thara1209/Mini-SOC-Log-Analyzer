@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-SOC Log Analyzer</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0d1117; color: #c9d1d9; margin: 0; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #58a6ff; margin-bottom: 5px; }
+        .header p { color: #8b949e; }
+        .container { max-width: 900px; margin: 0 auto; background: #161b22; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+        .btn { background-color: #238636; color: white; border: none; padding: 10px 20px; font-size: 16px; border-radius: 5px; cursor: pointer; display: block; margin: 0 auto 20px auto; }
+        .btn:hover { background-color: #2ea043; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #30363d; }
+        th { background-color: #21262d; color: #58a6ff; }
+        .critical { color: #ff7b72; font-weight: bold; }
+        .warning { color: #d29922; font-weight: bold; }
+        .info { color: #3fb950; font-weight: bold; }
+        #results { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🛡️ Mini-SOC Log Analyzer</h1>
+        <p>Defensive Security & Incident Response Dashboard</p>
+    </div>
+
+    <div class="container">
+        <button class="btn" onclick="analyzeLogs()">Run Log Analysis</button>
+        
+        <div id="results">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Event Type</th>
+                        <th>Description</th>
+                        <th>Severity</th>
+                    </tr>
+                </thead>
+                <tbody id="logTable">
+                    <!-- Data populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const logs = [
+            { time: "2026-12-24 10:01:12", type: "Authentication", desc: "Failed login attempt for user 'admin' from IP 192.168.1.100", severity: "Warning" },
+            { time: "2026-12-24 10:02:45", type: "Network", desc: "Inbound connection blocked on port 22 (SSH) from external IP", severity: "Critical" },
+            { time: "2026-12-24 10:05:00", type: "System", desc: "User 'root' privilege escalation detected", severity: "Critical" },
+            { time: "2026-12-24 10:10:20", type: "File Integrity", desc: "New executable file created in C:\\Windows\\Temp", severity: "Warning" },
+            { time: "2026-12-24 10:15:00", type: "Network", desc: "Normal HTTPS traffic to google.com", severity: "Info" }
+        ];
+
+        function analyzeLogs() {
+            const table = document.getElementById("logTable");
+            table.innerHTML = ""; // Clear existing
+            document.getElementById("results").style.display = "block";
+
+            logs.forEach((log, index) => {
+                setTimeout(() => {
+                    const row = `<tr>
+                        <td>${log.time}</td>
+                        <td>${log.type}</td>
+                        <td>${log.desc}</td>
+                        <td class="${log.severity.toLowerCase()}">${log.severity}</td>
+                    </tr>`;
+                    table.innerHTML += row;
+                }, index * 500); // Animation delay
+            });
+        }
+    </script>
+</body>
+</html>
